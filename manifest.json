@@ -1,122 +1,902 @@
 [
  {
   "n": 1,
-  "verb": "fall",
-  "hue": 156,
-  "light": false
+  "t": "The Third Sister",
+  "l": "She kept the door the others were told to forget.",
+  "w": 0,
+  "m": "a door in depth: walk toward it, the room receding as you approach",
+  "file": "001-the-third-sister.html",
+  "built": true
  },
  {
   "n": 2,
-  "verb": "drift",
-  "hue": 293,
-  "light": false
+  "t": "What the River Kept",
+  "l": "Everything given to the water comes back as weather.",
+  "w": 2,
+  "m": "objects sink into dark water, then rise again as rain",
+  "file": "002-what-the-river-kept.html",
+  "built": false
  },
  {
   "n": 3,
-  "verb": "fold",
-  "hue": 71,
-  "light": false
+  "t": "The Cartographer of Sleep",
+  "l": "He mapped a country that moved while he drew it.",
+  "w": 1,
+  "m": "a coastline redrawn by a moving pen, plate-engraved",
+  "file": "003-the-cartographer-of-sleep.html",
+  "built": true
  },
  {
   "n": 4,
-  "verb": "echo",
-  "hue": 208,
-  "light": false
+  "t": "Nine Crows, One Question",
+  "l": "They will answer when the last of them lands.",
+  "w": 0,
+  "m": "crows descend one at a time onto a branch; the ninth completes a shape",
+  "file": "004-nine-crows-one-question.html",
+  "built": false
  },
  {
   "n": 5,
-  "verb": "bloom",
-  "hue": 346,
-  "light": false
+  "t": "Salt Wife",
+  "l": "She was paid in salt and paid it back in years.",
+  "w": 3,
+  "m": "crystal growth from a pinned seed, spreading grain by grain",
+  "file": "005-salt-wife.html",
+  "built": true
  },
  {
   "n": 6,
-  "verb": "crawl",
-  "hue": 123,
-  "light": false
+  "t": "The Lantern Thief",
+  "l": "He stole light and had nowhere to put it.",
+  "w": 2,
+  "m": "light leaking from a cracked vessel, pooling and rising",
+  "file": "006-the-lantern-thief.html",
+  "built": true
  },
  {
   "n": 7,
-  "verb": "shiver",
-  "hue": 261,
-  "light": true
+  "t": "A Field Guide to Vanishing",
+  "l": "First the edges, then the names.",
+  "w": 1,
+  "m": "an engraving that erodes from the border inward, with lettering",
+  "file": "007-a-field-guide-to-vanishing.html",
+  "built": false
  },
  {
   "n": 8,
-  "verb": "weave",
-  "hue": 38,
-  "light": false
+  "t": "The Bone Orchestra",
+  "l": "Every rib remembers a different song.",
+  "w": 1,
+  "m": "a ribcage in line engraving; pluck a strand, the others answer",
+  "file": "008-the-bone-orchestra.html",
+  "built": false
  },
  {
   "n": 9,
-  "verb": "dissolve",
-  "hue": 176,
-  "light": false
+  "t": "The Well That Counted",
+  "l": "It kept every coin and returned none.",
+  "w": 2,
+  "m": "coins falling into a bottomless shaft, echo rings at depth",
+  "file": "009-the-well-that-counted.html",
+  "built": false
  },
  {
   "n": 10,
-  "verb": "orbit",
-  "hue": 313,
-  "light": false
+  "t": "Grandmother's Weather",
+  "l": "She kept the storm in a jar and fed it Sundays.",
+  "w": 3,
+  "m": "a storm confined in a vessel, pressing at the glass",
+  "file": "010-grandmother-s-weather.html",
+  "built": false
  },
  {
   "n": 11,
-  "verb": "smear",
-  "hue": 91,
-  "light": false
+  "t": "The Paper Orchard",
+  "l": "Every tree was a promise someone folded.",
+  "w": 4,
+  "m": "origami trees unfolding from creases",
+  "file": "011-the-paper-orchard.html",
+  "built": true
  },
  {
   "n": 12,
-  "verb": "gather",
-  "hue": 228,
-  "light": false
+  "t": "The Quiet War",
+  "l": "It was fought entirely in held breath.",
+  "w": 0,
+  "m": "two fields of dust that hold still while you hold still",
+  "file": "012-the-quiet-war.html",
+  "built": false
  },
  {
   "n": 13,
-  "verb": "mirror",
-  "hue": 6,
-  "light": true
+  "t": "The Names of Rivers",
+  "l": "One river, ninety names, none of them true.",
+  "w": 2,
+  "m": "a name set on moving water, dissolving downstream",
+  "file": "013-the-names-of-rivers.html",
+  "built": false
  },
  {
   "n": 14,
-  "verb": "pulse",
-  "hue": 143,
-  "light": true
+  "t": "The Iron Shepherd",
+  "l": "He counted sheep that were not there.",
+  "w": 5,
+  "m": "a grid flock following a cursor-shepherd, tally readout",
+  "file": "014-the-iron-shepherd.html",
+  "built": false
  },
  {
   "n": 15,
-  "verb": "graze",
-  "hue": 281,
-  "light": false
+  "t": "The Glass Widow",
+  "l": "She lived in a house that showed her everyone else.",
+  "w": 4,
+  "m": "refraction through stacked glass panes",
+  "file": "015-the-glass-widow.html",
+  "built": false
  },
  {
   "n": 16,
-  "verb": "thread",
-  "hue": 58,
-  "light": false
+  "t": "The Long Corridor",
+  "l": "It was built to be walked, not finished.",
+  "w": 0,
+  "m": "3D corridor of arches, always one more",
+  "file": "016-the-long-corridor.html",
+  "built": false
  },
  {
   "n": 17,
-  "verb": "burst",
-  "hue": 196,
-  "light": false
+  "t": "What the Moss Knows",
+  "l": "It grows toward the answer.",
+  "w": 6,
+  "m": "slime-mould transport network searching a field",
+  "file": "017-what-the-moss-knows.html",
+  "built": true
  },
  {
   "n": 18,
-  "verb": "hinge",
-  "hue": 333,
-  "light": false
+  "t": "The Debt of Feathers",
+  "l": "Each bird paid one and flew lighter.",
+  "w": 7,
+  "m": "feathers shed upward into a night sky",
+  "file": "018-the-debt-of-feathers.html",
+  "built": false
  },
  {
   "n": 19,
-  "verb": "settle",
-  "hue": 111,
-  "light": false
+  "t": "The Cold Cartographer",
+  "l": "He drew the ice and the ice obeyed.",
+  "w": 4,
+  "m": "frost crystals growing along drawn lines",
+  "file": "019-the-cold-cartographer.html",
+  "built": false
  },
  {
   "n": 20,
-  "verb": "seep",
-  "hue": 248,
-  "light": false
+  "t": "The Hollow Choir",
+  "l": "They sang the parts their mouths had lost.",
+  "w": 0,
+  "m": "waveforms forming mouths that open on the beat",
+  "file": "020-the-hollow-choir.html",
+  "built": false
+ },
+ {
+  "n": 21,
+  "t": "The Salt Road",
+  "l": "It was paved with everything the sea refused.",
+  "w": 3,
+  "m": "a road of grain that drifts and reforms",
+  "file": "021-the-salt-road.html",
+  "built": false
+ },
+ {
+  "n": 22,
+  "t": "The Divided Saint",
+  "l": "She was pulled in two and both halves prayed.",
+  "w": 1,
+  "m": "an engraved figure splitting along a seam",
+  "file": "022-the-divided-saint.html",
+  "built": false
+ },
+ {
+  "n": 23,
+  "t": "The Cartwheel of Years",
+  "l": "It turned faster the more you watched.",
+  "w": 7,
+  "m": "orbital rings that accelerate under attention",
+  "file": "023-the-cartwheel-of-years.html",
+  "built": false
+ },
+ {
+  "n": 24,
+  "t": "The Seventh Door",
+  "l": "Six were painted. The seventh was only wind.",
+  "w": 0,
+  "m": "3D doors in a row; the last is air you can see",
+  "file": "024-the-seventh-door.html",
+  "built": false
+ },
+ {
+  "n": 25,
+  "t": "The Ink Orchard",
+  "l": "It bore fruit you could not read.",
+  "w": 1,
+  "m": "letterforms ripening on branches",
+  "file": "025-the-ink-orchard.html",
+  "built": false
+ },
+ {
+  "n": 26,
+  "t": "The Patient Hunter",
+  "l": "He waited so long the forest grew around him.",
+  "w": 6,
+  "m": "vines overtaking a still figure in the centre",
+  "file": "026-the-patient-hunter.html",
+  "built": false
+ },
+ {
+  "n": 27,
+  "t": "A Bestiary of Small Machines",
+  "l": "Each one was built to want exactly one thing.",
+  "w": 5,
+  "m": "tiny mechanisms on a grid, each with one obsession",
+  "file": "027-a-bestiary-of-small-machines.html",
+  "built": false
+ },
+ {
+  "n": 28,
+  "t": "The Widow's Loom",
+  "l": "Every thread was someone's last sentence.",
+  "w": 1,
+  "m": "a loom weaving sentences into cloth",
+  "file": "028-the-widow-s-loom.html",
+  "built": false
+ },
+ {
+  "n": 29,
+  "t": "The Understudy Moon",
+  "l": "It rehearsed every night, and was never called.",
+  "w": 7,
+  "m": "a moon that practices rising, falling back",
+  "file": "029-the-understudy-moon.html",
+  "built": false
+ },
+ {
+  "n": 30,
+  "t": "The Wind's Ledger",
+  "l": "It wrote down everything it moved.",
+  "w": 0,
+  "m": "a field that records the pointer wind as handwriting",
+  "file": "030-the-wind-s-ledger.html",
+  "built": false
+ },
+ {
+  "n": 31,
+  "t": "The Drowned Library",
+  "l": "Every book was read by the fish.",
+  "w": 2,
+  "m": "books sinking with pages fanning open",
+  "file": "031-the-drowned-library.html",
+  "built": false
+ },
+ {
+  "n": 32,
+  "t": "The Clockmaker's Daughter",
+  "l": "She was built to run five minutes late.",
+  "w": 5,
+  "m": "gear train visibly slipping by five minutes",
+  "file": "032-the-clockmaker-s-daughter.html",
+  "built": false
+ },
+ {
+  "n": 33,
+  "t": "The Fire That Learned Names",
+  "l": "It only burned what it had been introduced to.",
+  "w": 3,
+  "m": "a fire front that must be named to advance",
+  "file": "033-the-fire-that-learned-names.html",
+  "built": false
+ },
+ {
+  "n": 34,
+  "t": "The Leaning Garden",
+  "l": "It grew away from everything it loved.",
+  "w": 6,
+  "m": "stems bending away from the cursor",
+  "file": "034-the-leaning-garden.html",
+  "built": false
+ },
+ {
+  "n": 35,
+  "t": "The Silent Ferryman",
+  "l": "He was paid in stories and never listened.",
+  "w": 2,
+  "m": "a crossing; stories fall into the water unheard",
+  "file": "035-the-silent-ferryman.html",
+  "built": false
+ },
+ {
+  "n": 36,
+  "t": "The Ninefold Knot",
+  "l": "It could only be untied by forgetting it.",
+  "w": 4,
+  "m": "a knot that loosens when ignored and tightens when watched",
+  "file": "036-the-ninefold-knot.html",
+  "built": false
+ },
+ {
+  "n": 37,
+  "t": "The Ashen Feast",
+  "l": "Everything on the table was already gone.",
+  "w": 3,
+  "m": "a table setting resolving into ash",
+  "file": "037-the-ashen-feast.html",
+  "built": false
+ },
+ {
+  "n": 38,
+  "t": "Hollow Instruments",
+  "l": "They played the room, not the note.",
+  "w": 0,
+  "m": "rings that resonate with the space, not the source",
+  "file": "038-hollow-instruments.html",
+  "built": false
+ },
+ {
+  "n": 39,
+  "t": "The Marriage of Weather",
+  "l": "Two storms met and it was quiet for a year.",
+  "w": 7,
+  "m": "two systems converging into stillness",
+  "file": "039-the-marriage-of-weather.html",
+  "built": false
+ },
+ {
+  "n": 40,
+  "t": "The Cartographer's Widow",
+  "l": "She finished the map by refusing to.",
+  "w": 1,
+  "m": "an engraving that completes itself only where untouched",
+  "file": "040-the-cartographer-s-widow.html",
+  "built": false
+ },
+ {
+  "n": 41,
+  "t": "The Nameless Gate",
+  "l": "It opened for whoever forgot their own name.",
+  "w": 0,
+  "m": "3D gate that opens as your cursor idles",
+  "file": "041-the-nameless-gate.html",
+  "built": false
+ },
+ {
+  "n": 42,
+  "t": "The Tin Forest",
+  "l": "It grew exactly where it was told.",
+  "w": 5,
+  "m": "wire trees planted on click, growing gridwise",
+  "file": "042-the-tin-forest.html",
+  "built": false
+ },
+ {
+  "n": 43,
+  "t": "What the Dust Remembers",
+  "l": "Every mote was once a wall.",
+  "w": 3,
+  "m": "dust assembling into architecture",
+  "file": "043-what-the-dust-remembers.html",
+  "built": false
+ },
+ {
+  "n": 44,
+  "t": "The Balancing Stone",
+  "l": "It weighed the same as a promise.",
+  "w": 4,
+  "m": "a stone balanced on a point, held by your hand",
+  "file": "044-the-balancing-stone.html",
+  "built": false
+ },
+ {
+  "n": 45,
+  "t": "The Cartographer of Rain",
+  "l": "He drew each drop before it fell.",
+  "w": 2,
+  "m": "drops drawn as lines first, then falling",
+  "file": "045-the-cartographer-of-rain.html",
+  "built": false
+ },
+ {
+  "n": 46,
+  "t": "The Soft Machine",
+  "l": "It thought only when it was touched.",
+  "w": 6,
+  "m": "a soft body that ripples into thought-shapes",
+  "file": "046-the-soft-machine.html",
+  "built": false
+ },
+ {
+  "n": 47,
+  "t": "The Lanterns of the Drowned",
+  "l": "One for each ship that forgot the harbour.",
+  "w": 2,
+  "m": "lanterns rising from depth in a slow column",
+  "file": "047-the-lanterns-of-the-drowned.html",
+  "built": false
+ },
+ {
+  "n": 48,
+  "t": "The Word Eater",
+  "l": "It grew fat on the ends of sentences.",
+  "w": 1,
+  "m": "a text whose final words are consumed letter by letter",
+  "file": "048-the-word-eater.html",
+  "built": false
+ },
+ {
+  "n": 49,
+  "t": "The North Room",
+  "l": "It was colder the closer you came.",
+  "w": 4,
+  "m": "a room that frosts outward from the cursor",
+  "file": "049-the-north-room.html",
+  "built": false
+ },
+ {
+  "n": 50,
+  "t": "The Widow's Weather",
+  "l": "She wore the storm like a coat.",
+  "w": 3,
+  "m": "a figure draped in moving smoke",
+  "file": "050-the-widow-s-weather.html",
+  "built": false
+ },
+ {
+  "n": 51,
+  "t": "The Ninth Wave",
+  "l": "It arrived without any of the others.",
+  "w": 2,
+  "m": "eight waves pass; the ninth is made of light",
+  "file": "051-the-ninth-wave.html",
+  "built": false
+ },
+ {
+  "n": 52,
+  "t": "The Cartographer's Son",
+  "l": "He drew the road his father refused to take.",
+  "w": 1,
+  "m": "a route drawing itself across an engraved country",
+  "file": "052-the-cartographer-s-son.html",
+  "built": false
+ },
+ {
+  "n": 53,
+  "t": "The Hushed Bells",
+  "l": "They rang only in the space between rings.",
+  "w": 0,
+  "m": "interference of bell rings, sound where none is drawn",
+  "file": "053-the-hushed-bells.html",
+  "built": false
+ },
+ {
+  "n": 54,
+  "t": "The Glass Orchard",
+  "l": "Every fruit showed you what you wanted.",
+  "w": 4,
+  "m": "prismatic fruit refracting the field behind",
+  "file": "054-the-glass-orchard.html",
+  "built": false
+ },
+ {
+  "n": 55,
+  "t": "The Ember Alphabet",
+  "l": "It wrote in a language that went out.",
+  "w": 3,
+  "m": "letters of ember that fade as they are read",
+  "file": "055-the-ember-alphabet.html",
+  "built": false
+ },
+ {
+  "n": 56,
+  "t": "The Long Table",
+  "l": "Every guest arrived after the meal.",
+  "w": 1,
+  "m": "a table setting that empties as it fills",
+  "file": "056-the-long-table.html",
+  "built": false
+ },
+ {
+  "n": 57,
+  "t": "The Cartographer of Fog",
+  "l": "His maps were accurate only in bad weather.",
+  "w": 0,
+  "m": "a map revealed only inside a moving fog window",
+  "file": "057-the-cartographer-of-fog.html",
+  "built": false
+ },
+ {
+  "n": 58,
+  "t": "The Weight of Names",
+  "l": "Each one sank slower than the last.",
+  "w": 2,
+  "m": "names sinking at different rates",
+  "file": "058-the-weight-of-names.html",
+  "built": false
+ },
+ {
+  "n": 59,
+  "t": "The Tin Poet",
+  "l": "It wrote verse by counting rivets.",
+  "w": 5,
+  "m": "mechanical arm typing a line, rivet by rivet",
+  "file": "059-the-tin-poet.html",
+  "built": false
+ },
+ {
+  "n": 60,
+  "t": "The Second Sun",
+  "l": "It rose in the direction everyone had stopped looking.",
+  "w": 7,
+  "m": "3D sun rising behind the viewer",
+  "file": "060-the-second-sun.html",
+  "built": false
+ },
+ {
+  "n": 61,
+  "t": "The Forgotten Colour",
+  "l": "It existed until it was described.",
+  "w": 6,
+  "m": "a colour field that drains where you look",
+  "file": "061-the-forgotten-colour.html",
+  "built": false
+ },
+ {
+  "n": 62,
+  "t": "The Cartographer of Small Hours",
+  "l": "The country was the size of a bed.",
+  "w": 1,
+  "m": "a tiny territory engraved on a small plate",
+  "file": "062-the-cartographer-of-small-hours.html",
+  "built": false
+ },
+ {
+  "n": 63,
+  "t": "The Keeping Room",
+  "l": "It held one object: everything.",
+  "w": 4,
+  "m": "a prism room that contains a whole field",
+  "file": "063-the-keeping-room.html",
+  "built": false
+ },
+ {
+  "n": 64,
+  "t": "The Driftwood Choir",
+  "l": "They sang in the key of the shore.",
+  "w": 2,
+  "m": "wood grain that becomes waveform",
+  "file": "064-the-driftwood-choir.html",
+  "built": false
+ },
+ {
+  "n": 65,
+  "t": "The Lantern of the Ninth Hour",
+  "l": "It lit nothing and that was the point.",
+  "w": 0,
+  "m": "a dark shape moving through light, taking it",
+  "file": "065-the-lantern-of-the-ninth-hour.html",
+  "built": false
+ },
+ {
+  "n": 66,
+  "t": "The Hollow Crown",
+  "l": "It was worn by whoever was missing.",
+  "w": 3,
+  "m": "a crown that floats where no one stands",
+  "file": "066-the-hollow-crown.html",
+  "built": false
+ },
+ {
+  "n": 67,
+  "t": "The Cartographer's Ladder",
+  "l": "It had one rung and no top.",
+  "w": 0,
+  "m": "3D ladder climbing forever past the frame",
+  "file": "067-the-cartographer-s-ladder.html",
+  "built": false
+ },
+ {
+  "n": 68,
+  "t": "The Salt Orchard",
+  "l": "The fruit was perfect and could not be eaten.",
+  "w": 4,
+  "m": "crystalline trees growing in a grid",
+  "file": "068-the-salt-orchard.html",
+  "built": false
+ },
+ {
+  "n": 69,
+  "t": "The Quiet Engine",
+  "l": "It ran on everything withheld.",
+  "w": 5,
+  "m": "an engine whose pistons are gaps",
+  "file": "069-the-quiet-engine.html",
+  "built": false
+ },
+ {
+  "n": 70,
+  "t": "The Widow's Tide",
+  "l": "She called it in and sent it out again.",
+  "w": 2,
+  "m": "a tide driven by your hand in and out",
+  "file": "070-the-widow-s-tide.html",
+  "built": false
+ },
+ {
+  "n": 71,
+  "t": "The Cartographer of Ash",
+  "l": "Every map he made, he burned.",
+  "w": 3,
+  "m": "a burning map with edges curling",
+  "file": "071-the-cartographer-of-ash.html",
+  "built": false
+ },
+ {
+  "n": 72,
+  "t": "The Ninth Door",
+  "l": "Eight were counted. The ninth was the house.",
+  "w": 0,
+  "m": "a row of doors that resolves into one wall",
+  "file": "072-the-ninth-door.html",
+  "built": false
+ },
+ {
+  "n": 73,
+  "t": "The Paper Storm",
+  "l": "It was made of everything not said.",
+  "w": 1,
+  "m": "sheets of paper in a wind, each with a fragment",
+  "file": "073-the-paper-storm.html",
+  "built": false
+ },
+ {
+  "n": 74,
+  "t": "The Blind Astronomer",
+  "l": "He charted stars by the sound they made.",
+  "w": 7,
+  "m": "stars that pulse, connected by listening",
+  "file": "074-the-blind-astronomer.html",
+  "built": false
+ },
+ {
+  "n": 75,
+  "t": "The Cartographer's Mirror",
+  "l": "His maps were drawn from the far side.",
+  "w": 4,
+  "m": "a mirrored map with a moving seam",
+  "file": "075-the-cartographer-s-mirror.html",
+  "built": false
+ },
+ {
+  "n": 76,
+  "t": "The Iron Orchard",
+  "l": "It was planted to remember a forest.",
+  "w": 5,
+  "m": "wire trees that grow with voltage",
+  "file": "076-the-iron-orchard.html",
+  "built": false
+ },
+ {
+  "n": 77,
+  "t": "The Slow Catastrophe",
+  "l": "It happened so gently no one noticed the end.",
+  "w": 3,
+  "m": "erosion that never quite finishes",
+  "file": "077-the-slow-catastrophe.html",
+  "built": false
+ },
+ {
+  "n": 78,
+  "t": "The Lantern Swarm",
+  "l": "They moved as one animal with a thousand lights.",
+  "w": 2,
+  "m": "boids of light",
+  "file": "078-the-lantern-swarm.html",
+  "built": false
+ },
+ {
+  "n": 79,
+  "t": "The Cartographer of Windows",
+  "l": "Every window was a country he had not visited.",
+  "w": 1,
+  "m": "a grid of windows, each with weather",
+  "file": "079-the-cartographer-of-windows.html",
+  "built": false
+ },
+ {
+  "n": 80,
+  "t": "The Last Warm Room",
+  "l": "It was kept warm by refusal.",
+  "w": 3,
+  "m": "heat held in a room that is losing it",
+  "file": "080-the-last-warm-room.html",
+  "built": false
+ },
+ {
+  "n": 81,
+  "t": "The Cartographer of Tides",
+  "l": "His maps moved twice a day.",
+  "w": 2,
+  "m": "a map whose coastline advances and retreats",
+  "file": "081-the-cartographer-of-tides.html",
+  "built": false
+ },
+ {
+  "n": 82,
+  "t": "The Hollow Tree",
+  "l": "It rang when struck and answered in a language of birds.",
+  "w": 6,
+  "m": "rings of a trunk reading as waveform",
+  "file": "082-the-hollow-tree.html",
+  "built": false
+ },
+ {
+  "n": 83,
+  "t": "The Widow's Alphabet",
+  "l": "Each letter was a person she had lost.",
+  "w": 1,
+  "m": "an alphabet of engraved silhouettes",
+  "file": "083-the-widow-s-alphabet.html",
+  "built": false
+ },
+ {
+  "n": 84,
+  "t": "The Ember Cartographer",
+  "l": "He drew with fire and it drew back.",
+  "w": 3,
+  "m": "fire following a drawn line, spreading",
+  "file": "084-the-ember-cartographer.html",
+  "built": false
+ },
+ {
+  "n": 85,
+  "t": "The Quarry of Clouds",
+  "l": "They cut the sky into blocks and sold the weather.",
+  "w": 4,
+  "m": "3D blocks of cloud being removed",
+  "file": "085-the-quarry-of-clouds.html",
+  "built": false
+ },
+ {
+  "n": 86,
+  "t": "The Cartographer of Absence",
+  "l": "Every empty space was drawn first.",
+  "w": 0,
+  "m": "negative space that fills before the subject",
+  "file": "086-the-cartographer-of-absence.html",
+  "built": false
+ },
+ {
+  "n": 87,
+  "t": "The Tin Sea",
+  "l": "It was flat and it remembered waves.",
+  "w": 5,
+  "m": "a metal plane that ripples reluctantly",
+  "file": "087-the-tin-sea.html",
+  "built": false
+ },
+ {
+  "n": 88,
+  "t": "The Ninth Lantern",
+  "l": "Eight went out. The ninth became the sun.",
+  "w": 7,
+  "m": "lanterns in 3D, the last igniting into a sun",
+  "file": "088-the-ninth-lantern.html",
+  "built": false
+ },
+ {
+  "n": 89,
+  "t": "The Cartographer of Hands",
+  "l": "Every map was a palm.",
+  "w": 1,
+  "m": "palm lines drawn as rivers",
+  "file": "089-the-cartographer-of-hands.html",
+  "built": false
+ },
+ {
+  "n": 90,
+  "t": "The Hollow Harvest",
+  "l": "They reaped what had never grown.",
+  "w": 6,
+  "m": "a field cut to nothing, with a tally",
+  "file": "090-the-hollow-harvest.html",
+  "built": false
+ },
+ {
+  "n": 91,
+  "t": "The Cartographer of Small Deaths",
+  "l": "He mapped every ending in the village.",
+  "w": 0,
+  "m": "marks that fade out one at a time",
+  "file": "091-the-cartographer-of-small-deaths.html",
+  "built": false
+ },
+ {
+  "n": 92,
+  "t": "The Salt Shepherd",
+  "l": "She herded crystals and they obeyed the wind.",
+  "w": 4,
+  "m": "crystal shards flocking",
+  "file": "092-the-salt-shepherd.html",
+  "built": false
+ },
+ {
+  "n": 93,
+  "t": "The Widow's Compass",
+  "l": "It pointed only to where she had been.",
+  "w": 2,
+  "m": "a compass that tracks your own trail",
+  "file": "093-the-widow-s-compass.html",
+  "built": false
+ },
+ {
+  "n": 94,
+  "t": "The Cartographer of Silence",
+  "l": "His maps were blank and exact.",
+  "w": 1,
+  "m": "a blank plate with perfect registration marks",
+  "file": "094-the-cartographer-of-silence.html",
+  "built": false
+ },
+ {
+  "n": 95,
+  "t": "The Ember Choir",
+  "l": "They sang one note and it lasted a night.",
+  "w": 3,
+  "m": "flames that sustain a single pitch",
+  "file": "095-the-ember-choir.html",
+  "built": false
+ },
+ {
+  "n": 96,
+  "t": "The Cartographer of Storms",
+  "l": "He was always inside the map.",
+  "w": 7,
+  "m": "3D storm cell you orbit from within",
+  "file": "096-the-cartographer-of-storms.html",
+  "built": false
+ },
+ {
+  "n": 97,
+  "t": "The Hollow Orchard",
+  "l": "The trees were grown from holes.",
+  "w": 6,
+  "m": "trees defined by the absence of leaves",
+  "file": "097-the-hollow-orchard.html",
+  "built": false
+ },
+ {
+  "n": 98,
+  "t": "The Last Cartographer",
+  "l": "She drew the room she was standing in.",
+  "w": 0,
+  "m": "a recursive drawing of the frame itself",
+  "file": "098-the-last-cartographer.html",
+  "built": false
+ },
+ {
+  "n": 99,
+  "t": "The Paper Lantern",
+  "l": "It was lit before it was made.",
+  "w": 2,
+  "m": "a lantern assembling around a light",
+  "file": "099-the-paper-lantern.html",
+  "built": false
+ },
+ {
+  "n": 100,
+  "t": "What the Hundred Kept",
+  "l": "One page for each thing that stayed.",
+  "w": 7,
+  "m": "a closing plate: the hundred as a constellation",
+  "file": "100-what-the-hundred-kept.html",
+  "built": false
  }
 ]

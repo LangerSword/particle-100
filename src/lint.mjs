@@ -1,45 +1,45 @@
-/**
- * Pre-flight for mechanics modules: no browser needed.
- *   node src/lint.mjs            all modules
- *   node src/lint.mjs b          one module
- */
-import * as A from './studies/a.mjs';
-import * as B from './studies/b.mjs';
-import * as C from './studies/c.mjs';
-import * as D from './studies/d.mjs';
-import * as E from './studies/e.mjs';
+import { TALES, WORLDS } from './bible.mjs';
+import * as T1 from './tales/a.mjs';
+import * as T2 from './tales/b.mjs';
+import * as T3 from './tales/c.mjs';
+import * as T4 from './tales/d.mjs';
+import * as T5 from './tales/e.mjs';
 
-const MODS = { a: A, b: B, c: C, d: D, e: E };
-const only = process.argv[2];
-const PAIRS = ['gs', 'sg', 'ms', 'sm'];
-const CHROME = ['bar', 'corner', 'side', 'poster', 'ticker'];
-const LOOK = ['grain', 'scan', 'frame', 'vignette'];
-
-let bad = 0, total = 0;
-const nums = new Map();
-
-for (const [key, mod] of Object.entries(MODS)) {
-  if (only && key !== only) continue;
-  if (!Array.isArray(mod.list)) { console.error(`${key}: missing export const list`); bad++; continue; }
-  for (const e of mod.list) {
-    total++;
-    const fail = (msg) => { console.error(`  ${key}/${e.n ?? '?'} ${e.slug ?? ''}: ${msg}`); bad++; };
-    if (typeof e.n !== 'number') fail('n must be a number');
-    if (nums.has(e.n)) fail(`number ${e.n} already used by ${nums.get(e.n)}`);
-    nums.set(e.n, `${key}/${e.slug}`);
-    if (!/^[a-z]+$/.test(e.verb || '')) fail('verb must be a single lowercase word');
-    if (!e.verb || e.verb.length > 18) fail('verb 1-18 chars');
-    
-    
-    
-                    if (typeof e.script !== 'string' || e.script.length < 200) fail('script too short');
-    if (typeof e.script === 'string') { if (!/function\s+draw\s*\(/.test(e.script)) fail('script must define draw(t, dt)'); try { new Function(e.script); } catch (err) { fail('syntax: ' + err.message); } }
+const IMPL = new Map();
+for (const [k, mod] of Object.entries({ a: T1, b: T2, c: T3, d: T4, e: T5 })) {
+  if (!Array.isArray(mod.list)) { console.error(`${k}: missing export const list`); process.exit(1); }
+  for (const t of mod.list) {
+    if (IMPL.has(t.n)) console.error(`duplicate implementation for ${t.n}`);
+    IMPL.set(t.n, { ...t, mod: k });
   }
 }
 
-const missing = [];
-for (let i = 1; i <= 100; i++) if (!nums.has(i)) missing.push(i);
+let bad = 0;
+const fail = (m) => { console.error('  ' + m); bad++; };
 
-console.log(`${total} entries checked, ${bad} problem(s)`);
-if (missing.length && !only) console.log(`not written yet: ${missing.length === 100 ? 'all' : missing.join(', ')}`);
+if (TALES.length !== 100) fail(`bible has ${TALES.length} tales, needs 100`);
+const seenN = new Set(), seenT = new Set();
+for (const t of TALES) {
+  if (seenN.has(t.n)) fail(`duplicate tale number ${t.n}`);
+  seenN.add(t.n);
+  if (t.t.length > 46) fail(`${t.n}: title too long`);
+  const key = t.t.toLowerCase().replace(/[^a-z]/g, '');
+  if (seenT.has(key)) fail(`${t.n}: duplicate title "${t.t}"`);
+  seenT.add(key);
+  if (!t.l || t.l.length > 96) fail(`${t.n}: line must be 1–96 chars`);
+  if (!(t.w >= 0 && t.w < WORLDS.length)) fail(`${t.n}: world ${t.w} does not exist`);
+  if (!t.m || t.m.length < 12) fail(`${t.n}: needs a mechanic hint`);
+}
+
+for (const [n, impl] of IMPL) {
+  if (!seenN.has(n)) fail(`implementation ${n} is not in the bible`);
+  if (typeof impl.script !== 'string' || impl.script.length < 400) fail(`${n}: script too short to be a plate`);
+  if (!/function\s+draw\s*\(/.test(impl.script)) fail(`${n}: must define draw(t, dt)`);
+  if (impl.three && !/THREE\./.test(impl.script)) fail(`${n}: marked three but never touches THREE`);
+  try { new Function(impl.script); } catch (e) { fail(`${n}: syntax — ${e.message}`); }
+}
+
+const missing = TALES.filter((t) => !IMPL.has(t.n)).map((t) => t.n);
+console.log(`${TALES.length} tales in the bible, ${IMPL.size} written, ${bad} problem(s)`);
+if (missing.length) console.log(`unwritten: ${missing.length === 100 ? 'all' : missing.join(',')}`);
 if (bad) process.exit(1);

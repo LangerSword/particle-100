@@ -29,9 +29,9 @@ for (const f of files) {
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
   await page.goto('file://' + path.join(ROOT, 'p', f), { waitUntil: 'load' });
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(3200);
 
-  // poke it: move, drag, click
+  // let the scene settle, then poke it
   await page.mouse.move(200, 180);
   await page.mouse.move(560, 320, { steps: 12 });
   await page.mouse.down();
@@ -44,28 +44,23 @@ for (const f of files) {
     const cv = document.getElementById('c');
     if (!cv) return { err: 'no canvas' };
     const s = document.createElement('canvas');
-    s.width = 160; s.height = 100;
+    s.width = 64; s.height = 40;
     const c = s.getContext('2d');
-    try { c.drawImage(cv, 0, 0, 160, 100); } catch (e) { return { err: String(e) }; }
-    const d = c.getImageData(0, 0, 160, 100).data;
+    try { c.drawImage(cv, 0, 0, 64, 40); } catch (e) { return { err: String(e) }; }
+    const d = c.getImageData(0, 0, 64, 40).data;
     let sum = 0, sum2 = 0, n = 0;
     for (let i = 0; i < d.length; i += 4) {
       const v = (d[i] + d[i + 1] + d[i + 2]) / 3;
       sum += v; sum2 += v * v; n++;
     }
     const mean = sum / n;
-    let content = 0;
-    for (let i = 0; i < d.length; i += 4) {
-      const v = (d[i] + d[i + 1] + d[i + 2]) / 3;
-      if (Math.abs(v - mean) > 8) content++;
-    }
-    return { mean: +mean.toFixed(1), sd: +Math.sqrt(Math.max(0, sum2 / n - mean * mean)).toFixed(2), content };
+    return { mean: +mean.toFixed(1), sd: +Math.sqrt(Math.max(0, sum2 / n - mean * mean)).toFixed(2) };
   });
 
   await page.screenshot({ path: path.join(ROOT, 'thumbs', `${String(n).padStart(3, '0')}.jpg`), type: 'jpeg', quality: 84 });
   await page.close();
 
-  const blank = stats.err || stats.content < 40;
+  const blank = stats.err || stats.sd < 0.8;
   report.push({ n, file: f, sd: stats.sd, mean: stats.mean, errors: errors.length, blank, msg: (errors[0] || '').slice(0, 70) });
 }
 

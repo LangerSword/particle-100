@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lantern Thief — The Hundred Tales</title>
+<meta name="description" content="He stole light and had nowhere to put it.">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{--bg:#04070C;--ink:#CFE9E4;--a1:#3FE0C0;--a2:#1E5F6E}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);overflow:hidden;font-family:"Archivo",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;cursor:crosshair;touch-action:none}
+canvas{position:fixed;inset:0;display:block;width:100%;height:100%}
+.frame{position:fixed;inset:clamp(10px,1.6vw,22px);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);pointer-events:none}
+.no{position:fixed;left:clamp(18px,2.4vw,34px);top:clamp(16px,2.2vw,30px);font-family:"IBM Plex Mono",monospace;
+  font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 52%,transparent)}
+.wm{position:fixed;right:clamp(18px,2.4vw,34px);top:clamp(16px,2.2vw,30px);font-family:"IBM Plex Mono",monospace;
+  font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--a1)}
+.ttl{position:fixed;left:clamp(18px,4vw,64px);bottom:clamp(76px,11vh,120px);max-width:min(30ch,74vw);pointer-events:none;
+  opacity:0;transform:translateY(10px);transition:opacity 1.6s cubic-bezier(.22,1,.36,1),transform 1.6s cubic-bezier(.22,1,.36,1)}
+.ttl.on{opacity:1;transform:none}
+.ttl h1{font-family:"Gloock",Georgia,serif;font-weight:400;font-size:clamp(30px,4.6vw,64px);line-height:.98;letter-spacing:-.02em}
+.line{position:fixed;left:clamp(18px,4vw,64px);bottom:clamp(40px,6.4vh,68px);max-width:min(46ch,86vw);
+  font-family:"Archivo",sans-serif;font-size:clamp(13px,1.15vw,16px);line-height:1.55;letter-spacing:.005em;
+  color:color-mix(in srgb,var(--ink) 74%,transparent);opacity:0;transform:translateY(8px);
+  transition:opacity 1.8s cubic-bezier(.22,1,.36,1),transform 1.8s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.line.on{transform:none}
+.nv{position:fixed;right:clamp(18px,2.4vw,34px);bottom:clamp(14px,2.2vh,24px);display:flex;gap:10px;
+  font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.nv a{color:color-mix(in srgb,var(--ink) 40%,transparent);text-decoration:none;padding:4px}
+.nv a:hover{color:var(--ink)}
+.brief{position:fixed;left:clamp(18px,4vw,64px);top:clamp(14px,2.2vw,28px);z-index:3;
+  font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.24em;text-transform:uppercase;
+  background:none;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);color:color-mix(in srgb,var(--ink) 62%,transparent);
+  padding:5px 10px;border-radius:2px;cursor:pointer;transition:color .4s,border-color .4s,background .4s}
+.brief:hover,.brief.on{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 55%,transparent);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.note{position:fixed;z-index:4;left:clamp(18px,4vw,64px);top:calc(clamp(14px,2.2vw,28px) + 38px);width:min(460px,calc(100vw - 40px));
+  background:color-mix(in srgb,var(--bg) 92%,var(--ink));border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);
+  padding:16px 18px;box-shadow:0 30px 60px -40px #000}
+.note__h{display:flex;justify-content:space-between;gap:14px;font-family:"IBM Plex Mono",monospace;
+  font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--a1);padding-bottom:9px;margin-bottom:11px;
+  border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.note p{font-size:12.5px;line-height:1.62;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.note__f{margin-top:11px;font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.08em;line-height:1.5;
+  color:color-mix(in srgb,var(--ink) 42%,transparent)}
+@media (max-width:640px){.wm{display:none}.ttl{bottom:86px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body data-prev="005-salt-wife.html" data-next="007-a-field-guide-to-vanishing.html">
+<canvas id="c"></canvas>
+<div class="frame"></div>
+<div class="no">006 / 100</div>
+<div class="wm">Deep Water</div>
+<div class="ttl"><h1>The Lantern Thief</h1></div>
+<div class="line">He stole light and had nowhere to put it.</div>
+<div class="nv"><a href="005-salt-wife.html" rel="prev">‹</a><a href="../index.html" rel="index">contents</a><a href="007-a-field-guide-to-vanishing.html" rel="next">›</a></div>
+<button class="brief" id="briefBtn" aria-expanded="false">brief</button>
+<aside class="note" id="note" hidden>
+  <div class="note__h"><span>prompt &middot; plate 006</span><span>Deep Water</span></div>
+  <p>The Lantern Thief — light leaking from a cracked vessel, pooling and rising. Drawn in Deep Water: night, atmosphere and a horizon. One gesture the viewer can disturb; the line arrives when the scene has settled.</p>
+  <div class="note__f">light leaking from a cracked vessel, pooling and rising</div>
+</aside>
+<script>
+(() => {
+  const b = document.getElementById('briefBtn'), n = document.getElementById('note');
+  b.addEventListener('click', () => {
+    const open = n.hasAttribute('hidden');
+    if (open) n.removeAttribute('hidden');
+    else n.setAttribute('hidden', '');
+    b.setAttribute('aria-expanded', String(open));
+    b.classList.toggle('on', open);
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'b') b.click(); });
+})();
+</script>
+<script>window.__world = {"bg":"#04070C","ink":"#CFE9E4","a1":"#3FE0C0","a2":"#1E5F6E","light":false};</script>
+
+<script>/* ============================================================
+   The eight worlds.
+   Each exports the same surface, so a plate composes rather than invents:
+
+     sky(t)          the atmosphere and the horizon
+     ground(t)       the plane the subject stands on
+     figure(kind,x,y,s,o)   a silhouette drawn in this world's hand
+     weather(t, dt)  particles, haze, drift
+     plate()         registration marks, grain, vignette
+
+   Palette comes from the page (B).  All coordinates are css pixels.
+   ============================================================ */
+
+const TAU2 = Math.PI * 2;
+const lerp2 = (a, b, t) => a + (b - a) * t;
+const rgb = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+const RGBA = (h, a) => { const [r, g, b] = rgb(h); return `rgba(${r},${g},${b},${a})`; };
+const MIX = (h1, h2, t, a = 1) => {
+  const A = rgb(h1), C = rgb(h2);
+  return `rgba(${Math.round(lerp2(A[0], C[0], t))},${Math.round(lerp2(A[1], C[1], t))},${Math.round(lerp2(A[2], C[2], t))},${a})`;
+};
+const V = (ctx) => ({ ctx });
+function lin(ctx, x0, y0, x1, y1, stops) {
+  const g = ctx.createLinearGradient(x0, y0, x1, y1);
+  stops.forEach(([o, c]) => g.addColorStop(o, c));
+  return g;
+}
+function rad(ctx, x, y, r, stops) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  stops.forEach(([o, c]) => g.addColorStop(o, c));
+  return g;
+}
+
+/* ---------- silhouettes ---------- */
+function shape(kind, x, y, s) {
+  const p = [];
+  const add = (a, b) => p.push([x + a * s, y + b * s]);
+  if (kind === 'figure') {
+    add(-.06, -1.00); add(.06, -1.00); add(.09, -.86); add(.20, -.80); add(.15, -.55);
+    add(.10, -.20); add(.13, .00); add(.05, .00); add(.02, -.34); add(-.02, -.34);
+    add(-.05, .00); add(-.13, .00); add(-.10, -.20); add(-.15, -.55); add(-.20, -.80); add(-.09, -.86);
+  } else if (kind === 'tall') {
+    add(-.10, -1.30); add(.10, -1.30); add(.16, -1.10); add(.14, .00);
+    add(-.14, .00); add(-.16, -1.10);
+  } else if (kind === 'vessel') {
+    add(-.10, -.80); add(.10, -.80); add(.14, -.62); add(.26, -.34); add(.24, -.02);
+    add(-.24, -.02); add(-.26, -.34); add(-.14, -.62);
+  } else if (kind === 'lantern') {
+    add(-.10, -.34); add(.10, -.34); add(.13, -.05); add(-.13, -.05);
+  } else if (kind === 'arch') {
+    for (let i = 0; i <= 26; i++) { const a = Math.PI + (i / 26) * Math.PI; add(Math.cos(a) * .30, Math.sin(a) * .30 - .52); }
+    for (let i = 26; i >= 0; i--) { const a = Math.PI + (i / 26) * Math.PI; add(Math.cos(a) * .23, Math.sin(a) * .23 - .52); }
+  } else if (kind === 'tree') {
+    add(-.02, -.00); add(-.02, -.55); add(-.22, -.72); add(-.06, -.60); add(-.30, -.86);
+    add(-.05, -.66); add(-.16, -1.00); add(-.01, -.70); add(.02, -.70); add(.14, -1.02);
+    add(.06, -.68); add(.30, -.88); add(.06, -.62); add(.22, -.74); add(.02, -.56); add(.02, .00);
+  } else if (kind === 'bird') {
+    add(-.30, -.04); add(-.10, -.12); add(.00, -.06); add(.10, -.12); add(.30, -.04);
+    add(.10, -.02); add(.00, .00); add(-.10, -.02);
+  } else if (kind === 'mountain') {
+    add(-.6, 0); add(-.2, -.55); add(-.1, -.34); add(.05, -.62); add(.2, -.30); add(.35, -.46); add(.6, 0);
+  }
+  return p;
+}
+function pathOf(ctx, pts) {
+  ctx.beginPath();
+  pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+  ctx.closePath();
+}
+
+/* ============================================================
+   0 — NIGHT INK
+   ============================================================ */
+const night = {
+  init() {
+    this.stars = [];
+    for (let i = 0; i < 260; i++) this.stars.push({ x: Math.random(), y: Math.random() * .62, r: Math.random() * 1.1 + .25, p: Math.random() * TAU2 });
+  },
+  sky(ctx, t, W, H) {
+    ctx.fillStyle = lin(ctx, 0, 0, 0, H, [[0, MIX(B.bg, '#000000', .45)], [.55, B.bg], [1, MIX(B.bg, B.a2, .10)]]);
+    ctx.fillRect(0, 0, W, H);
+    for (const s of this.stars) {
+      const a = .18 + .32 * (Math.sin(t * .7 + s.p) * .5 + .5);
+      ctx.fillStyle = RGBA('#FFFFFF', a * .5);
+      ctx.fillRect(s.x * W, s.y * H, s.r, s.r);
+    }
+    // horizon haze
+    ctx.fillStyle = lin(ctx, 0, H * .52, 0, H, [[0, RGBA(B.a2, 0)], [1, RGBA(B.a2, .16)]]);
+    ctx.fillRect(0, H * .52, W, H * .48);
+  },
+  ground(ctx, t, W, H) {
+    const hy = H * .72;
+    ctx.fillStyle = lin(ctx, 0, hy, 0, H, [[0, MIX(B.bg, '#000000', .3)], [1, MIX(B.bg, '#000000', .72)]]);
+    ctx.fillRect(0, hy, W, H - hy);
+    ctx.strokeStyle = RGBA(B.a2, .28); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
+  },
+  figure(ctx, kind, x, y, s, o = {}) {
+    const pts = shape(kind, x, y, s);
+    pathOf(ctx, pts);
+    ctx.fillStyle = RGBA(o.color || '#000000', o.alpha ?? .88);
+    ctx.fill();
+    if (o.rim !== false) {
+      ctx.strokeStyle = RGBA(o.rimColor || B.a2, .55); ctx.lineWidth = 1.1; ctx.stroke();
+    }
+  },
+  weather(ctx, t, dt, W, H) {
+    if (!this.dust) { this.dust = []; for (let i = 0; i < 120; i++) this.dust.push({ x: Math.random(), y: Math.random(), s: Math.random() * .5 + .2 }); }
+    for (const d of this.dust) {
+      d.y -= dt * .012 * d.s;
+      if (d.y < 0) { d.y = 1; d.x = Math.random(); }
+      ctx.fillStyle = RGBA(B.a2, .12 * d.s);
+      ctx.fillRect(d.x * W + Math.sin(t * .3 + d.y * 9) * 8, d.y * H, 1.2, 1.2);
+    }
+  },
+};
+
+/* ============================================================
+   1 — BONE & PLATE   (engraving on paper)
+   ============================================================ */
+const bone = {
+  init() { this.seedR = 12345; },
+  rnd() { this.seedR = (this.seedR * 16807) % 2147483647; return this.seedR / 2147483647; },
+  sky(ctx, t, W, H) {
+    ctx.fillStyle = lin(ctx, 0, 0, W * .4, H, [[0, MIX(B.bg, B.ink, .03)], [1, B.bg]]);
+    ctx.fillRect(0, 0, W, H);
+    // ruled graticule
+    ctx.strokeStyle = RGBA(B.ink, .085); ctx.lineWidth = .7;
+    for (let x = 0; x < W; x += W / 10) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += H / 7) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  },
+  ground(ctx, t, W, H) {
+    const hy = H * .74;
+    ctx.strokeStyle = RGBA(B.ink, .55); ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
+    // engraved ground: horizontal rules getting denser toward the horizon
+    for (let i = 0, y = hy + 3; y < H; y += 3 + i++ * .8) {
+      ctx.strokeStyle = RGBA(B.ink, .13);
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+  },
+  figure(ctx, kind, x, y, s, o = {}) {
+    const pts = shape(kind, x, y, s);
+    pathOf(ctx, pts);
+    ctx.save(); ctx.clip();
+    // hatch inside the silhouette: the engraver's only shading tool
+    ctx.translate(x, y); ctx.rotate(-.6);
+    const span = s * 3;
+    for (let i = -span; i < span; i += Math.max(1.6, s * .045)) {
+      ctx.strokeStyle = RGBA(o.ink || B.ink, .55);
+      ctx.lineWidth = Math.max(.5, s * .007);
+      ctx.beginPath(); ctx.moveTo(-span, i); ctx.lineTo(span, i); ctx.stroke();
+    }
+    ctx.restore();
+    pathOf(ctx, pts);
+    ctx.strokeStyle = RGBA(o.ink || B.ink, .9); ctx.lineWidth = 1.2; ctx.stroke();
+  },
+  weather(ctx, t, dt, W, H) {
+    // plate wear: a few specks and a soft foxing stain
+    if (!this.spots) { this.spots = []; for (let i = 0; i < 40; i++) this.spots.push({ x: Math.random(), y: Math.random(), r: Math.random() * 2 + .4, a: Math.random() * .16 }); }
+    for (const s of this.spots) {
+      ctx.fillStyle = RGBA(B.a2, s.a);
+      ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, TAU2); ctx.fill();
+    }
+  },
+};
+
+/* ============================================================
+   2 — DEEP WATER
+   ============================================================ */
+const deep = {
+  init() {
+    this.snow = [];
+    for (let i = 0; i < 200; i++) this.snow.push({ x: Math.random(), y: Math.random(), s: Math.random() * .8 + .2, p: Math.random() * TAU2 });
+  },
+  sky(ctx, t, W, H) {
+    ctx.fillStyle = lin(ctx, 0, 0, 0, H, [[0, MIX(B.bg, B.a2, .22)], [.45, B.bg], [1, '#000000']]);
+    ctx.fillRect(0, 0, W, H);
+    // god rays from above
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 5; i++) {
+      const x = W * (.15 + i * .18) + Math.sin(t * .2 + i) * 26;
+      ctx.fillStyle = lin(ctx, x, 0, x - 60, H, [[0, RGBA(B.a1, .10)], [1, RGBA(B.a1, 0)]]);
+      ctx.beginPath(); ctx.moveTo(x - 40, 0); ctx.lineTo(x + 40, 0); ctx.lineTo(x - 10, H); ctx.lineTo(x - 110, H); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+    // caustics near the surface
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let k = 0; k < 3; k++) {
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 12) {
+        const y = 30 + k * 26 + Math.sin(x * .012 + t * .8 + k) * 9 + Math.sin(x * .031 - t * .5) * 4;
+        x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.strokeStyle = RGBA(B.a1, .07); ctx.lineWidth = 2.5; ctx.stroke();
+    }
+    ctx.restore();
+  },
+  ground(ctx, t, W, H) {
+    ctx.fillStyle = lin(ctx, 0, H * .78, 0, H, [[0, RGBA('#000000', 0)], [1, RGBA('#000000', .8)]]);
+    ctx.fillRect(0, H * .78, W, H * .22);
+  },
+  figure(ctx, kind, x, y, s, o = {}) {
+    const pts = shape(kind, x, y, s);
+    pathOf(ctx, pts);
+    ctx.fillStyle = RGBA(o.color || '#020406', o.alpha ?? .92);
+    ctx.fill();
+    ctx.strokeStyle = RGBA(o.rimColor || B.a1, .35); ctx.lineWidth = 1; ctx.stroke();
+  },
+  weather(ctx, t, dt, W, H) {
+    for (const p of this.snow) {
+      p.y += dt * .02 * p.s;
+      p.x += Math.sin(t * .4 + p.p) * .0006;
+      if (p.y > 1) { p.y = 0; p.x = Math.random(); }
+      ctx.fillStyle = RGBA(B.ink, .10 + p.s * .18);
+      ctx.beginPath(); ctx.arc(p.x * W, p.y * H, p.s * 1.1, 0, TAU2); ctx.fill();
+    }
+  },
+};
+
+/* ============================================================
+   3 — EMBER
+   ============================================================ */
+const ember = {
+  init() {
+    this.motes = [];
+    for (let i = 0; i < 150; i++) this.motes.push({ x: Math.random(), y: Math.random(), s: Math.random() * .9 + .2, p: Math.random() * TAU2, v: Math.random() * .05 + .02 });
+  },
+  sky(ctx, t, W, H) {
+    ctx.fillStyle = lin(ctx, 0, 0, 0, H, [[0, MIX(B.bg, '#000000', .4)], [.6, B.bg], [1, MIX(B.bg, B.a2, .3)]]);
+    ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = rad(ctx, W * .5, H * .82, H * .7, [[0, RGBA(B.a1, .22)], [1, RGBA(B.a1, 0)]]);
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  },
+  ground(ctx, t, W, H) {
+    const hy = H * .8;
+    ctx.fillStyle = lin(ctx, 0, hy, 0, H, [[0, MIX(B.bg, '#000000', .5)], [1, '#000000']]);
+    ctx.fillRect(0, hy, W, H - hy);
+    ctx.strokeStyle = RGBA(B.a1, .3); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
+  },
+  figure(ctx, kind, x, y, s, o = {}) {
+    const pts = shape(kind, x, y, s);
+    pathOf(ctx, pts);
+    ctx.fillStyle = RGBA(o.color || '#0A0503', o.alpha ?? .95);
+    ctx.fill();
+    ctx.strokeStyle = RGBA(o.rimColor || B.a1, .8); ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = rad(ctx, x, y - s * .6, s * 1.4, [[0, RGBA(B.a1, .10)], [1, RGBA(B.a1, 0)]]);
+    ctx.fillRect(x - s * 2, y - s * 2.4, s * 4, s * 4);
+    ctx.restore();
+  },
+  weather(ctx, t, dt, W, H) {
+    for (const m of this.motes) {
+      m.y -= dt * m.v;
+      if (m.y < -.05) { m.y = 1.05; m.x = Math.random(); }
+      const a = .25 + .5 * (Math.sin(t * 2 + m.p) * .5 + .5);
+      ctx.fillStyle = RGBA(B.a1, a * m.s);
+      ctx.fillRect(m.x * W + Math.sin(t + m.p) * 10, m.y * H, 1.6, 1.6);
+    }
+  },
+};
+
+/* ============================================================
+   4 — GLASS & FROST
+   ============================================================ */
+const glass = {
+  init() { this.flakes = []; for (let i = 0; i < 90; i++) this.flakes.push({ x: Math.random(), y: Math.random(), s: Math.random() * 1.6 + .5, p: Math.random() * TAU2 }); },
+  sky(ctx, t, W, H) {
+    ctx.fillStyle = lin(ctx, 0, 0, W, H, [[0, MIX(B.bg, '#FFFFFF', .5)], [1, B.bg]]);
+    ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 3; i++) {
+      ctx.fillStyle = rad(ctx, W * (.3 + i * .22) + Math.sin(t * .3 + i) * 20, H * (.2 + i * .18), H * .5,
+        [[0, RGBA(B.a1, .10)], [1, RGBA(B.a1, 0)]]);
+      ctx.fillRect(0, 0, W, H);
+    }
+    ctx.restore();
+  },
+  ground(ctx, t, W, H) {
+    const hy = H * .76;
+    ctx.strokeStyle = RGBA(B.ink, .22); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
+    ctx.fillStyle = RGBA(B.ink, .04); ctx.fillRect(0, hy, W, H - hy);
+  },
+  figure(ctx, kind, x, y, s, o = {}) {
+    const pts = shape(kind, x, y, s);
+    pathOf(ctx, pts);
+    ctx.fillStyle = RGBA(o.color || B.a1, .16);
+    ctx.fill();
+    ctx.strokeStyle = RGBA(o.ink || B.ink, .55); ctx.lineWidth = 1; ctx.stroke();
+    // a frost fringe: short needles along the outline
+    ctx.strokeStyle = RGBA(B.a1, .5); ctx.lineWidth = .6;
+    for (let i = 0; i < pts.length; i += 2) {
+      const [px, py] = pts[i];
+      const a = Math.atan2(py - y, px - x);
+      ctx.beginPath(); ctx.moveTo(px, py);
+      ctx.lineTo(px + Math.cos(a) * s * .06, py + Math.sin(a) * s * .06); ctx.stroke();
+    }
+  },
+  weather(ctx, t, dt, W, H) {
+    for (const f of this.flakes) {
+      f.y += dt * .018 * f.s; f.x += Math.sin(t * .5 + f.p) * .0008;
+      if (f.y > 1) { f.y = -.02; f.x = Math.random(); }
+      ctx.fillStyle = RGBA('#FFFFFF', .5);
+      ctx.beginPath(); ctx.arc(f.x * W, f.y * H, f.s, 0, TAU2); ctx.fill();
+    }
+  },
+};
+
+/* ============================================================
+   5 — IRON & STATIC
+   ============================================================ */
+const static_ = {
+  init() { this.bands = []; for (let i = 0; i < 14; i++) this.bands.push({ y: Math.random(), h: Math.random() * 2 + .5, v: Math.random() * .02 + .004 }); },
+  sky(ctx, t, W, H) {
+    ctx.fillStyle = lin(ctx, 0, 0, 0, H, [[0, B.bg], [1, MIX(B.bg, B.a2, .25)]]);
+    ctx.fillRect(0, 0, W, H);
+    // phosphor grid
+    ctx.strokeStyle = RGBA(B.a1, .07); ctx.lineWidth = .7;
+    for (let x = 0; x < W; x += 26) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 26) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    // scanlines
+    ctx.fillStyle = RGBA('#000000', .22);
+    for (let y = 0; y < H; y += 3) ctx.fillRect(0, y, W, 1);
+  },
+  ground(ctx, t, W, H) {
+    const hy = H * .74;
+    ctx.strokeStyle = RGBA(B.a1, .5); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
+  },
+  figure(ctx, kind, x, y, s, o = {}) {
+    const pts = shape(kind, x, y, s);
+    pathOf(ctx, pts);
+    ctx.strokeStyle = RGBA(o.color || B.a1, .85); ctx.lineWidth = 1.1; ctx.stroke();
+    ctx.fillStyle = RGBA(o.color || B.a1, .06); ctx.fill();
+  },
+  weather(ctx, t, dt, W, H) {
+    for (const b of this.bands) {
+      b.y += dt * b.v;
+      if (b.y > 1) b.y = -.05;
+      ctx.fillStyle = RGBA(B.a1, .07);
+      ctx.fillRect(0, b.y * H, W, b.h);
+    }
+  },
+};
+
+/* ============================================================
+   6 — GREEN HOUR
+   ============================================================ */
+const bloom = {
+  init() {
+    this.spores = []; for (let i = 0; i < 160; i++) this.spores.push({ x: Math.random(), y: Math.random(), s: Math.random() * .9 + .3, p: Math.random() * TAU2 });
+    this.fronds = []; for (let i = 0; i < 9; i++) this.fronds.push({ x: Math.random(), h: Math.random() * .3 + .3, lean: (Math.random() - .5) * 1.4 });
+  },
+  sky(ctx, t, W, H) {
+    ctx.fillStyle = lin(ctx, 0, 0, 0, H, [[0, MIX(B.bg, '#000000', .5)], [.5, B.bg], [1, MIX(B.bg, B.a1, .10)]]);
+    ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 4; i++) {
+      const x = W * (.2 + i * .21) + Math.sin(t * .25 + i) * 18;
+      ctx.fillStyle = lin(ctx, x, 0, x + 40, H, [[0, RGBA(B.a1, .07)], [1, RGBA(B.a1, 0)]]);
+      ctx.beginPath(); ctx.moveTo(x - 26, 0); ctx.lineTo(x + 26, 0); ctx.lineTo(x + 90, H); ctx.lineTo(x + 20, H); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  },
+  ground(ctx, t, W, H) {
+    const hy = H * .8;
+    ctx.fillStyle = lin(ctx, 0, hy, 0, H, [[0, MIX(B.bg, '#000000', .35)], [1, '#000000']]);
+    ctx.fillRect(0, hy, W, H - hy);
+    ctx.strokeStyle = RGBA(B.a1, .28); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
+  },
+  figure(ctx, kind, x, y, s, o = {}) {
+    const pts = shape(kind, x, y, s);
+    pathOf(ctx, pts);
+    ctx.fillStyle = RGBA(o.color || '#050A04', o.alpha ?? .9);
+    ctx.fill();
+    ctx.strokeStyle = RGBA(o.rimColor || B.a1, .5); ctx.lineWidth = 1; ctx.stroke();
+  },
+  weather(ctx, t, dt, W, H) {
+    for (const p of this.spores) {
+      p.y -= dt * .01 * p.s; p.x += Math.sin(t * .6 + p.p) * .0012;
+      if (p.y < 0) { p.y = 1; p.x = Math.random(); }
+      ctx.fillStyle = RGBA(B.a1, .18 * p.s);
+      ctx.beginPath(); ctx.arc(p.x * W, p.y * H, p.s, 0, TAU2); ctx.fill();
+    }
+  },
+};
+
+/* ============================================================
+   7 — LONG SKY
+   ============================================================ */
+const cosmos = {
+  init() {
+    this.stars = []; for (let i = 0; i < 420; i++) this.stars.push({ x: Math.random(), y: Math.random(), d: Math.random(), p: Math.random() * TAU2 });
+  },
+  sky(ctx, t, W, H) {
+    ctx.fillStyle = lin(ctx, 0, 0, W * .3, H, [[0, MIX(B.bg, '#000000', .5)], [.6, B.bg], [1, MIX(B.bg, B.a2, .16)]]);
+    ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = rad(ctx, W * .68, H * .34, H * .8, [[0, RGBA(B.a2, .16)], [1, RGBA(B.a2, 0)]]);
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = rad(ctx, W * .3, H * .7, H * .5, [[0, RGBA(B.a1, .07)], [1, RGBA(B.a1, 0)]]);
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+    for (const s of this.stars) {
+      const tw = .35 + .55 * (Math.sin(t * (.5 + s.d) + s.p) * .5 + .5);
+      ctx.fillStyle = RGBA('#FFFFFF', tw * (.3 + s.d * .6));
+      const r = .4 + s.d * 1.5;
+      ctx.fillRect(s.x * W, s.y * H, r, r);
+    }
+  },
+  ground(ctx, t, W, H) {
+    // a planet limb
+    ctx.fillStyle = RGBA('#000000', .75);
+    ctx.beginPath(); ctx.arc(W * .5, H * 1.32, H * .78, 0, TAU2); ctx.fill();
+    ctx.strokeStyle = RGBA(B.a1, .30); ctx.lineWidth = 1.2; ctx.stroke();
+  },
+  figure(ctx, kind, x, y, s, o = {}) {
+    const pts = shape(kind, x, y, s);
+    pathOf(ctx, pts);
+    ctx.fillStyle = RGBA(o.color || '#05060E', o.alpha ?? .92);
+    ctx.fill();
+    ctx.strokeStyle = RGBA(o.rimColor || B.a1, .7); ctx.lineWidth = 1.1; ctx.stroke();
+  },
+  weather(ctx, t, dt, W, H) {
+    if (!this.meteors) this.meteors = [];
+    if (Math.random() < .006) this.meteors.push({ x: Math.random() * W, y: Math.random() * H * .5, l: 0, v: 2 + Math.random() * 3 });
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let i = this.meteors.length - 1; i >= 0; i--) {
+      const m = this.meteors[i];
+      m.l += dt; m.x += m.v * 14 * dt * 6; m.y += m.v * 5 * dt * 6;
+      const a = Math.max(0, 1 - m.l * 1.4);
+      ctx.strokeStyle = RGBA('#FFFFFF', a * .7); ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - 26 * m.v, m.y - 9 * m.v); ctx.stroke();
+      if (a <= 0) this.meteors.splice(i, 1);
+    }
+    ctx.restore();
+  },
+};
+
+const WORLDS = [night, bone, deep, ember, glass, static_, bloom, cosmos];
+const WORLD_NAMES = ['night', 'bone', 'deep', 'ember', 'glass', 'static', 'bloom', 'cosmos'];
+
+window.__ws = [night, bone, deep, ember, glass, static_, bloom, cosmos];</script>
+<script>window.__widx = 2;</script>
+<script>/* The Hundred Tales — shared kit.
+   Everything a tale needs to look like a plate from a book, not a demo. */
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d', { alpha: false });
+const B = window.__world || { bg: '#0B0E13', ink: '#E8E4DA', a1: '#C9553D', a2: '#6C8AA6', light: false };
+let W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+const Wd = (window.__ws || [])[window.__widx || 0] || null;
+if (Wd && Wd.init) Wd.init();
+const P = { x: -9e3, y: -9e3, px: -9e3, py: -9e3, down: false, moved: false, vx: 0, vy: 0 };
+const TAU = Math.PI * 2;
+const cl = (v, a, b) => (v < a ? a : v > b ? b : v);
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (e0, e1, x) => { const t = cl((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+const rnd = (function () {
+  const q = new URLSearchParams(location.search).get('seed');
+  let s = q ? ((parseInt(q, 36) >>> 0) || 1) : ((Math.random() * 4294967295) >>> 0);
+  const start = s;
+  const f = (a = 1, b = 0) => {
+    s = (s + 0x6D2B79F5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return b + (((t ^ (t >>> 14)) >>> 0) / 4294967296) * (a - b);
+  };
+  f.seed = () => start;
+  return f;
+})();
+const hex2rgb = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+const rgba = (h, a) => { const [r, g, b] = hex2rgb(h); return `rgba(${r},${g},${b},${a})`; };
+const mixc = (h1, h2, t, a = 1) => {
+  const A = hex2rgb(h1), Bc = hex2rgb(h2);
+  return `rgba(${Math.round(lerp(A[0], Bc[0], t))},${Math.round(lerp(A[1], Bc[1], t))},${Math.round(lerp(A[2], Bc[2], t))},${a})`;
+};
+
+/* ---------- plate furniture: grain, vignette, engraving ---------- */
+let grainTile = null;
+function grainCanvas() {
+  if (grainTile) return grainTile;
+  const c = document.createElement('canvas'); c.width = c.height = 220;
+  const g = c.getContext('2d'); const d = g.createImageData(220, 220);
+  for (let i = 0; i < d.data.length; i += 4) {
+    const v = 128 + (Math.random() - .5) * 60;
+    d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255;
+  }
+  g.putImageData(d, 0, 0);
+  return (grainTile = c);
+}
+function grain(alpha = 0.055) {
+  const pat = ctx.createPattern(grainCanvas(), 'repeat');
+  ctx.save(); ctx.globalAlpha = alpha; ctx.globalCompositeOperation = 'overlay';
+  ctx.fillStyle = pat; ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+function vignette(strength = 0.7) {
+  const g = ctx.createRadialGradient(W / 2, H * 0.46, Math.min(W, H) * 0.2, W / 2, H * 0.46, Math.max(W, H) * 0.78);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, `rgba(0,0,0,${strength})`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+/* engraving-style hatching clipped to a path */
+function hatch(path, angle = -0.6, gap = 5, w = 0.7, color = B.ink, alpha = 0.5) {
+  ctx.save(); ctx.beginPath(); path(); ctx.clip();
+  const span = Math.hypot(W, H) * 1.4;
+  ctx.translate(W / 2, H / 2); ctx.rotate(angle);
+  ctx.strokeStyle = rgba(color, alpha); ctx.lineWidth = w;
+  for (let i = -span / 2; i < span / 2; i += gap) {
+    ctx.beginPath(); ctx.moveTo(-span / 2, i); ctx.lineTo(span / 2, i); ctx.stroke();
+  }
+  ctx.restore();
+}
+function glow(x, y, r, color = B.a1, a = 0.5) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, rgba(color, a)); g.addColorStop(1, rgba(color, 0));
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+}
+function type(text, x, y, o = {}) {
+  const { size = 16, family = 'Archivo', weight = 400, color = B.ink, alpha = 1,
+    align = 'left', track = 0, style = '' } = o;
+  ctx.save();
+  ctx.font = `${style} ${weight} ${size}px "${family}", serif`;
+  ctx.fillStyle = rgba(color, alpha);
+  ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
+  if (track) {
+    const chars = [...text];
+    const w = chars.reduce((s, c) => s + ctx.measureText(c).width + track, 0) - track;
+    let cx = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
+    chars.forEach((c) => { ctx.fillText(c, cx, y); cx += ctx.measureText(c).width + track; });
+  } else ctx.fillText(text, x, y);
+  ctx.restore();
+}
+/* a beat of a timeline: 0 before t0, 1 after t1 */
+const beat = (t, t0, t1) => smooth(t0, t1, t);
+/* the story line, revealed by the tale when it decides */
+let lineShown = false;
+function say(opacity = 1) {
+  const el = document.querySelector('.line');
+  if (!el) return;
+  lineShown = true;
+  el.style.opacity = String(opacity);
+  el.classList.add('on');
+}
+
+/* ---------- boot ---------- */
+function size() {
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', () => { size(); if (window.__rs) window.__rs(); });
+window.addEventListener('pointermove', (e) => {
+  P.vx = e.clientX - P.x; P.vy = e.clientY - P.y;
+  P.x = e.clientX; P.y = e.clientY; P.moved = true;
+  if (window.__pm) window.__pm(e);
+}, { passive: true });
+window.addEventListener('pointerdown', () => { P.down = true; if (window.__pd) window.__pd(); }, { passive: true });
+window.addEventListener('pointerup', () => { P.down = false; if (window.__pu) window.__pu(); }, { passive: true });
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') location.href = document.body.dataset.next;
+  else if (e.key === 'ArrowLeft') location.href = document.body.dataset.prev;
+  else if (e.key === 'Escape' || e.key === 'm') location.href = '../index.html';
+  else if (window.__key) window.__key(e.key);
+});
+size();
+
+let booted = false, t0 = performance.now(), prevT = t0;
+function frame(now) {
+  const t = (now - t0) / 1000, dt = Math.min(0.05, (now - prevT) / 1000);
+  prevT = now;
+  if (!booted) { booted = true; if (window.__init) window.__init(); }
+  if (typeof draw === 'function') draw(t, dt);
+  requestAnimationFrame(frame);
+}
+function start() { t0 = performance.now(); prevT = t0; requestAnimationFrame(frame); }
+if (document.readyState === 'complete') start();
+else window.addEventListener('load', start);
+</script>
+<script>
+let motes = [], rim = [];
+__init = __rs = function () {
+  motes = []; rim = [];
+  const cx = W * .42, cy = H * .58, R = Math.min(W, H) * .16;
+  for (let i = 0; i <= 72; i++) { const a = (i / 72) * TAU; rim.push({ x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R * .88 }); }
+};
+function draw(t, dt) {
+  Wd.sky(ctx, t, W, H);
+  Wd.weather(ctx, t, dt, W, H);
+  Wd.ground(ctx, t, W, H);
+  const cx = W * .42, cy = H * .58, R = Math.min(W, H) * .16;
+  const crack = { x: cx + R * .64, y: cy - R * .32 };
+  ctx.beginPath();
+  rim.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+  ctx.closePath();
+  ctx.strokeStyle = RGBA(B.ink, .45); ctx.lineWidth = 1.3; ctx.stroke();
+  ctx.strokeStyle = RGBA(B.a2, .2); ctx.lineWidth = 7; ctx.stroke();
+  glow(cx, cy + R * .1, R * 1.6, B.a1, .05);
+  glow(crack.x, crack.y, 44, B.a1, .5);
+  if (Math.random() < .55) motes.push({ x: crack.x + (Math.random() - .5) * 6, y: crack.y + (Math.random() - .5) * 6,
+    vx: 14 + (Math.random() - .5) * 22, vy: -16 - Math.random() * 30, l: 1, r: .8 + Math.random() * 1.8 });
+  for (let i = motes.length - 1; i >= 0; i--) {
+    const m = motes[i];
+    m.vy += 8 * dt; m.vx += Math.sin(t * 2 + m.y * .02) * 5 * dt;
+    m.x += m.vx * dt; m.y += m.vy * dt; m.l -= dt * .11;
+    if (m.l <= 0 || m.y < -20 || m.x > W + 20) { motes.splice(i, 1); continue; }
+    ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, TAU); ctx.fillStyle = RGBA(B.a1, .55 * m.l); ctx.fill();
+    glow(m.x, m.y, m.r * 10, B.a1, .13 * m.l);
+  }
+  // the thief, at the edge of the light
+  Wd.figure(ctx, 'figure', W * .84 + Math.sin(t * .4) * 6, H * .74, H * .22, { alpha: .96, rimColor: B.a2 });
+  grain(.06); vignette(.7);
+  if (t > 2.6) say(1);
+}</script>
+</body>
+</html>
