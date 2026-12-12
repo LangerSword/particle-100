@@ -1,0 +1,122 @@
+[
+ {
+  "n": 1,
+  "verb": "fall",
+  "hue": 156,
+  "light": false
+ },
+ {
+  "n": 2,
+  "verb": "drift",
+  "hue": 293,
+  "light": false
+ },
+ {
+  "n": 3,
+  "verb": "fold",
+  "hue": 71,
+  "light": false
+ },
+ {
+  "n": 4,
+  "verb": "echo",
+  "hue": 208,
+  "light": false
+ },
+ {
+  "n": 5,
+  "verb": "bloom",
+  "hue": 346,
+  "light": false
+ },
+ {
+  "n": 6,
+  "verb": "crawl",
+  "hue": 123,
+  "light": false
+ },
+ {
+  "n": 7,
+  "verb": "shiver",
+  "hue": 261,
+  "light": true
+ },
+ {
+  "n": 8,
+  "verb": "weave",
+  "hue": 38,
+  "light": false
+ },
+ {
+  "n": 9,
+  "verb": "dissolve",
+  "hue": 176,
+  "light": false
+ },
+ {
+  "n": 10,
+  "verb": "orbit",
+  "hue": 313,
+  "light": false
+ },
+ {
+  "n": 11,
+  "verb": "smear",
+  "hue": 91,
+  "light": false
+ },
+ {
+  "n": 12,
+  "verb": "gather",
+  "hue": 228,
+  "light": false
+ },
+ {
+  "n": 13,
+  "verb": "mirror",
+  "hue": 6,
+  "light": true
+ },
+ {
+  "n": 14,
+  "verb": "pulse",
+  "hue": 143,
+  "light": true
+ },
+ {
+  "n": 15,
+  "verb": "graze",
+  "hue": 281,
+  "light": false
+ },
+ {
+  "n": 16,
+  "verb": "thread",
+  "hue": 58,
+  "light": false
+ },
+ {
+  "n": 17,
+  "verb": "burst",
+  "hue": 196,
+  "light": false
+ },
+ {
+  "n": 18,
+  "verb": "hinge",
+  "hue": 333,
+  "light": false
+ },
+ {
+  "n": 19,
+  "verb": "settle",
+  "hue": 111,
+  "light": false
+ },
+ {
+  "n": 20,
+  "verb": "seep",
+  "hue": 248,
+  "light": false
+ }
+]

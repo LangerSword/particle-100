@@ -1,0 +1,11 @@
+{
+  "name": "particle-100",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "lint": "node src/lint.mjs",
+    "verify": "node src/verify.mjs"
+  },
+  "devDependencies": { "playwright-core": "^1.49.0" }
+}
