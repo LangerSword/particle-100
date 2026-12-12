@@ -82,7 +82,7 @@ function indexHTML() {
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font-family:"Space Grotesk",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
-canvas{position:fixed;inset:0;display:block;cursor:pointer}
+canvas{position:fixed;inset:0;display:block;width:100%;height:100%;cursor:pointer}
 .chrome{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;
   padding:clamp(18px,3vw,40px)}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
@@ -134,7 +134,9 @@ function layout() {
   W = cv.clientWidth; H = cv.clientHeight;
   cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const cx = W * 0.66, cy = H * 0.5, R = Math.min(W * 0.3, H * 0.42);
+  const wide = W > 900;
+  const cx = wide ? W * 0.64 : W * 0.5, cy = wide ? H * 0.54 : H * 0.62;
+  const R = Math.min(wide ? W * 0.31 : W * 0.42, wide ? H * 0.42 : H * 0.3);
   nodes = DATA.map((d, i) => {
     const a = i * GOLD;
     const r = R * Math.sqrt((i + 1) / DATA.length);
@@ -178,18 +180,18 @@ function frame(t) {
   if (path.length > 1) {
     ctx.beginPath();
     path.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
-    ctx.strokeStyle = 'rgba(237,234,227,0.16)'; ctx.lineWidth = 0.8; ctx.stroke();
+    ctx.strokeStyle = 'rgba(237,234,227,0.10)'; ctx.lineWidth = 0.8; ctx.stroke();
   }
   for (const n of nodes) {
     const on = seen.includes(n.n);
     const isHover = hover && hover.n === n.n;
-    const r = (on ? 3.4 : 1.8) + (isHover ? 2.6 : 0) + (on ? Math.sin(t * 2 + n.a) * 0.4 : 0);
+    const r = (on ? 3.4 : 2.2) + (isHover ? 2.6 : 0) + (on ? Math.sin(t * 2 + n.a) * 0.4 : 0);
     if (on || isHover) {
       ctx.beginPath(); ctx.arc(n.x, n.y, r * 3.6, 0, TAU);
       ctx.fillStyle = \`hsla(\${n.hue},85%,62%,0.12)\`; ctx.fill();
     }
     ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, TAU);
-    ctx.fillStyle = on ? \`hsl(\${n.hue},84%,62%)\` : 'rgba(237,234,227,0.22)';
+    ctx.fillStyle = on ? \`hsl(\${n.hue},84%,62%)\` : 'rgba(237,234,227,0.32)';
     ctx.fill();
   }
   // the particle itself, where your pointer is
