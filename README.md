@@ -2,7 +2,7 @@
 
 *The hundred tales.* One hundred plates, eight visual worlds — and one page per plate that you can disturb.
 
-**Live: https://langersword.github.io/hundred/**
+**Live: https://langersword.github.io/particle-100/**
 
 ## What this is
 

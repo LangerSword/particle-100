@@ -8,6 +8,7 @@ import * as T4 from './tales/d.mjs';
 import * as T5 from './tales/e.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
+const SITE = process.env.SITE || 'https://langersword.github.io/particle-100/';
 const P = (...p) => path.join(ROOT, ...p);
 const CORE = await readFile(P('src/core.js'), 'utf8');
 const WORLDS_SRC = (await readFile(P('src/worlds.mjs'), 'utf8'))
@@ -144,13 +145,13 @@ function indexHTML() {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hundred — a book of small weathers</title>
 <meta name="description" content="A book of small weathers. 100 plates, eight worlds, each a scene you can disturb. Press b on any plate to read the brief it was drawn from.">
-<link rel="canonical" href="https://langersword.github.io/hundred/">
+<link rel="canonical" href="${SITE}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hundred">
 <meta property="og:title" content="Hundred">
 <meta property="og:description" content="A book of small weathers. 100 plates, eight worlds, each a scene you can disturb. Press b on any plate to read the brief it was drawn from.">
-<meta property="og:url" content="https://langersword.github.io/hundred/">
-<meta property="og:image" content="https://langersword.github.io/hundred/assets/og.jpg">
+<meta property="og:url" content="${SITE}">
+<meta property="og:image" content="${SITE}assets/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -158,7 +159,7 @@ function indexHTML() {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hundred">
 <meta name="twitter:description" content="A book of small weathers. 100 plates, eight worlds, each a scene you can disturb. Press b on any plate to read the brief it was drawn from.">
-<meta name="twitter:image" content="https://langersword.github.io/hundred/assets/og.jpg">
+<meta name="twitter:image" content="${SITE}assets/og.jpg">
 <link rel="stylesheet" href="assets/fonts.css">
 <style>
 :root{--bg:#0B0E13;--ink:#E8E4DA;--a1:#C9553D;--dim:color-mix(in srgb,var(--ink) 46%,transparent);--hair:color-mix(in srgb,var(--ink) 13%,transparent)}
