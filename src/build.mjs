@@ -126,7 +126,7 @@ ${three ? '<script src="../assets/three.iife.js"></script>' : ''}
 function indexHTML() {
   const groups = WORLDS.map((w, wi) => {
     const rows = TALES.filter((t) => t.w === wi)
-      .map((t) => `<a class="row" href="${pageName(t)}" style="--a:${w.a1}">
+      .map((t) => `<a class="row" href="p/${pageName(t)}" style="--a:${w.a1}">
         <span class="n">${pad(t.n)}</span>
         <span class="t">${esc(t.t)}</span>
         <span class="l">${esc(t.l)}<em>${esc(promptFor(t))}</em></span>
