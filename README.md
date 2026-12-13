@@ -1,8 +1,8 @@
-# The Hundred Tales
+# Hundred
 
-One hundred illustrated folk tales, eight visual worlds — and one page per tale that you can disturb.
+*The hundred tales.* One hundred plates, eight visual worlds — and one page per plate that you can disturb.
 
-**Live: https://langersword.github.io/particle-100/**
+**Live: https://langersword.github.io/hundred/**
 
 ## What this is
 
