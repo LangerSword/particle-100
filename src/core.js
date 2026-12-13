@@ -122,7 +122,7 @@ size();
 
 let booted = false, t0 = performance.now(), prevT = t0;
 function frame(now) {
-  const t = (now - t0) / 1000, dt = Math.min(0.05, (now - prevT) / 1000);
+  const t = (now - t0) / 1000, dt = Math.min(0.05, Math.max(0, (now - prevT) / 1000));
   prevT = now;
   if (!booted) { booted = true; if (window.__init) window.__init(); }
   if (typeof draw === 'function') draw(t, dt);

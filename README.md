@@ -1,39 +1,50 @@
-# particle-100
+# The Hundred Tales
 
-One hundred studies in motion — one verb per page, one gesture per verb, no interface at all.
+One hundred illustrated folk tales, eight visual worlds — and one page per tale that you can disturb.
 
 **Live: https://langersword.github.io/particle-100/**
 
-## The shape of it
+## What this is
 
-This is a sequence, not a gallery. Pages have no title bars, no panels, no captions. The title is
-shy: it fades in only after you stop moving for seven seconds, and leaves the moment you touch the
-page again.
+Not a gallery of demos. A book of plates. Each tale is a single scene — a corridor of arches, a chart
+drawing its own coastline, a storm kept in a jar — and each answers to one gesture.
 
-A small particle sits in the bottom-right corner of every page. It counts the studies you have seen
-and fans a hairline tick for each one, so the journey is visible without being announced.
+The cast recurs: cartographers who cannot finish their maps, widows who keep the weather, lanterns
+that will not stay lit. The tales are invented; the continuity is deliberate.
 
-Colour is one continuous spectrum: page N sits a golden angle from page N−1, so walking the hundred
-is a slow rotation through the wheel rather than a grid of unrelated palettes.
+## The eight worlds
 
-The index is a **constellation** — a phyllotaxis spiral of the hundred, unvisited points dim, visited
-ones lit in their own hue, with a hairline threading them in the order you actually visited. Clicking
-empty space walks you to the next unvisited study.
+| | world | its hand |
+|---|---|---|
+| 0 | Night Ink | slow stars, horizon haze, rim-lit silhouettes |
+| 1 | Bone & Plate | ruled graticule, engraving hatch inside every figure, foxing |
+| 2 | Deep Water | water column, god rays, surface caustics, marine snow |
+| 3 | Ember | embers rising off the ground, heat haze, fire rims |
+| 4 | Glass & Frost | diffused pale air, frost needles along every edge |
+| 5 | Iron & Static | phosphor grid, scanlines, figures left as wire |
+| 6 | Green Hour | canopy shafts, spores, undergrowth |
+| 7 | Long Sky | parallax stars, nebula, a planet limb, meteors |
 
-## Keys
+Plates do not draw their own atmosphere. They call `Wd.sky`, `Wd.ground`, `Wd.figure`, `Wd.weather`
+and then add one mechanic — which is why the hundred read as one book. `WORLDS.md` is the contract.
 
-`→` next · `←` previous · `m` (or `Esc`) the constellation · `h` reveal the title
+## The colophon
 
-## Development
+Every plate carries its own brief: press the **brief** button (or `b`) and it prints the exact prompt
+the plate was drawn from — the mechanic, the world it lives in, and the constraint it had to satisfy.
+The contents page shows the same brief under each title on hover. The book is auditable.
+
+## Build
 
 ```bash
 npm i
-node src/build.mjs      # src/studies/*.mjs -> p/*.html + index.html
-node src/lint.mjs       # field + syntax checks, no browser
-node src/verify.mjs     # headless: console errors, blank fields, thumbnails
+node src/build.mjs    # src/bible.mjs + src/tales/*.mjs -> p/*.html + index.html
+node src/lint.mjs     # bible and script checks, no browser
+node src/verify.mjs   # headless: console errors, blank plates, thumbnails
 ```
 
-A study is one object in `src/studies/<letter>.mjs`; `src/core.js` is the 4 KB core that owns the
-canvas, the loop, the pointer, the seeding and the particle. `CONTRACT.md` has the exact rules.
+`src/bible.mjs` holds all hundred tales — number, title, the line it speaks, world, mechanic.
+A plate is an object in `src/tales/<letter>.mjs` with `{ n, script }`.
 
+Set in Gloock, Archivo and IBM Plex Mono. No frameworks, no CDN, no external images.
 GitHub Pages serves `master` from the repository root.

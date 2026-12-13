@@ -86,7 +86,7 @@ function draw(t, dt) {
   ctx.strokeStyle = RGBA(B.ink, .92); ctx.lineWidth = 1.7; ctx.stroke();
   pen = Math.min(coast.length, pen + dt * 70);
   if (pen < coast.length - 1) {
-    const p = coast[Math.floor(pen)];
+    const p = coast[Math.max(0, Math.min(coast.length - 1, Math.floor(pen)))];
     ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, TAU); ctx.fillStyle = B.a2; ctx.fill();
     ctx.beginPath(); ctx.arc(p.x, p.y, 13, 0, TAU); ctx.strokeStyle = RGBA(B.a2, .3); ctx.stroke();
   }
