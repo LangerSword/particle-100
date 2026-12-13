@@ -42,6 +42,7 @@ function page(tale, i) {
 <title>${esc(tale.t)} — The Hundred Tales</title>
 <meta name="description" content="${esc(tale.l)}">
 <link rel="stylesheet" href="../assets/fonts.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
 :root{--bg:${w.bg};--ink:${w.ink};--a1:${w.a1};--a2:${w.a2}}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -161,6 +162,7 @@ function indexHTML() {
 <meta name="twitter:description" content="A book of small weathers. 100 plates, eight worlds, each a scene you can disturb. Press b on any plate to read the brief it was drawn from.">
 <meta name="twitter:image" content="${SITE}assets/og.jpg">
 <link rel="stylesheet" href="assets/fonts.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
 :root{--bg:#0B0E13;--ink:#E8E4DA;--a1:#C9553D;--dim:color-mix(in srgb,var(--ink) 46%,transparent);--hair:color-mix(in srgb,var(--ink) 13%,transparent)}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
